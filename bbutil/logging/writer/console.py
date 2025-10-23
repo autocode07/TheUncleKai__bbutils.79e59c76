@@ -77,7 +77,7 @@ _schemes = {
 }
 
 
-class ConsoleWriter(Writer):
+class ConsoleWriter():
 
     def __init__(self):
         Writer.__init__(self, "Console", _index)
