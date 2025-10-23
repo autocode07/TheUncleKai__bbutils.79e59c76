@@ -172,12 +172,12 @@ class ConsoleWriter(Writer):
 
         filled_len = int(round(value))
 
-        bars = '=' * filled_len
-        filler = '-' * (self.bar_len - filled_len)
+        bars = filled_len * '='
+        filler = (self.bar_len - filled_len) * '-'
 
         percents = "{0:.1f}%".format(round(item.progress.value, 1)).rjust(6, ' ')
 
-        limit = 3 + (item.progress.length * 2)
+        limit = (item.progress.length * 2) + 3
         counter = "({0:d}/{1:d})".format(item.progress.counter, item.progress.limit).rjust(limit)
 
         content = " [{0:s}{1:s}] {2:s} {3:s}".format(bars, filler, percents, counter)
@@ -192,7 +192,7 @@ class ConsoleWriter(Writer):
         except UnicodeDecodeError:  # pragma: no cover
             return
 
-        line = '\r' + output
+        line = output + '\r'
         self.stdout.write(line)
         return
 
